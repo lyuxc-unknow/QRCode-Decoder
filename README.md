@@ -35,12 +35,3 @@ dotnet run
 
 本软件的 Code 16K 解码功能基于 Artifex Software, Inc. 开发的 MuPDF.NET，并依据 Artifex Community License 使用。完整许可证会复制到输出目录的 `Licenses/Artifex-Community-License.md`。
 
-## 冒烟测试
-
-仓库内包含一个九格式的生成与识别测试工具：
-
-```powershell
-dotnet run --project .\SmokeTest\SmokeTest.csproj
-```
-
-测试会分别生成九种条码并调用与桌面程序相同的混合扫描服务验证识别链路。
