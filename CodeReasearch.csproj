@@ -19,7 +19,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspose.BarCode" Version="26.6.0" />
     <PackageReference Include="Avalonia" Version="12.0.2" />
     <PackageReference Include="Avalonia.Desktop" Version="12.0.2" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.2" />
@@ -30,10 +29,16 @@
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
     <PackageReference Include="MuPDF.NET" Version="3.28.1.3" />
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
     <PackageReference Include="ZXingCpp" Version="0.5.2" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="Licenses\Artifex-Community-License.md" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Decoder\Hanxin\data\*.json" />
+    <EmbeddedResource Include="Decoder\DotCode\data\*.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="docs\**\*.cs" />
   </ItemGroup>
 </Project>

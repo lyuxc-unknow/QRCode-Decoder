@@ -388,11 +388,6 @@ public sealed class MainWindowViewModel : ObservableObject, IDisposable
 
     private static string GetFriendlyError(Exception exception)
     {
-        if (exception.Message.Contains("license", StringComparison.OrdinalIgnoreCase))
-        {
-            return "Aspose.BarCode 许可证不可用或已过期，请检查许可证配置。";
-        }
-
         if (exception.Message.Contains("timeout", StringComparison.OrdinalIgnoreCase))
         {
             return "识别超时，请尝试裁剪图片或降低图片分辨率。";

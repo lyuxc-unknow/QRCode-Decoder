@@ -28,12 +28,15 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        var licenseState = AsposeLicenseManager.TryApplyLicense();
+        var licenseState = new BarcodeLicenseState(
+            true,
+            "内置解码器 · 全部格式本地识别");
         DataContext = new MainWindowViewModel(
             new CompositeBarcodeScannerService(
                 new ZxingCppBarcodeScannerService(),
                 new MuPdfCode16KScannerService(),
-                new AsposeBarcodeScannerService(licenseState)),
+                new HanxinBarcodeScannerService(),
+                new DotCodeBarcodeScannerService()),
             licenseState);
 
         AddHandler(DragDrop.DragEnterEvent, OnDragOver);

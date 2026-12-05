@@ -1,14 +1,14 @@
 # CodeReasearch 多格式条码扫描器
 
-基于 Avalonia 12、ZXing-C++、MuPDF.NET 和 Aspose.BarCode 的本地图像扫码工具，支持：
+基于 Avalonia 12、ZXing-C++、MuPDF.NET 和内置 Han Xin / DotCode 解码器的本地图像扫码工具，支持：
 
 - QR Code
 - Code 128
 - Data Matrix
 - PDF417
 - Aztec Code
-- Han Xin Code
-- DotCode
+- Han Xin Code（内置解码器，支持污损图与截图定位）
+- DotCode（内置解码器，支持 GS1、旋转/镜像与随机错误/擦除纠错）
 - MaxiCode
 - Code 16K
 
@@ -20,16 +20,11 @@ dotnet run
 
 选择 PNG、JPEG、BMP、GIF 或 TIFF 图片后，程序会在后台线程中按选择顺序批量扫描，并在右侧按图片分组依次显示全部识别结果。也可以点击“粘贴截图”，或直接按 `Ctrl+V` 识别剪贴板中的截图。
 
-## Aspose.BarCode 许可证
+## 解码器
 
 常用格式由 Apache-2.0 许可证的 ZXing-C++ 识别。Code 16K 由 MuPDF.NET 识别，可依据 Artifex Community License 永久用于个人、教育及其他非商业项目。
 
-目前只有 Han Xin、DotCode 仍由 Aspose.BarCode 识别；未配置许可证时这两种格式会以评估模式返回截断内容和评估提示。生产环境请使用以下任一方式提供正式许可证：
-
-1. 设置环境变量 `ASPOSE_BARCODE_LICENSE`，值为许可证文件的绝对路径。
-2. 将许可证命名为 `Aspose.BarCode.lic`，放到程序输出目录。
-
-程序启动时会自动加载许可证。
+Han Xin 与 DotCode 均由本项目内置解码器识别，不需要 Aspose.BarCode 或其他商业许可证。DotCode 的实现说明、样例和自测入口见 `Decoder/DotCode/README.md`。
 
 ## 非商业许可证说明
 
